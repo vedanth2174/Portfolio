@@ -96,8 +96,8 @@ nav > a:not(.button):hover, .footer-line a:hover { text-decoration: underline; t
     outline: 1px solid #ffffff80;
     pointer-events: none;
     opacity: 0;
-    scale: 1.16;
-    transition: opacity 180ms ease, scale 240ms cubic-bezier(.2, .7, .3, 1);
+    scale: .48;
+    transition: opacity 320ms ease, scale 420ms cubic-bezier(.18, .72, .24, 1);
   }
   .inversion-lens[data-lens-active='true'] .inversion-window {
     opacity: 1;
@@ -314,14 +314,9 @@ h1 { margin: 0; font-size: clamp(72px, 15.5vw, 205px); line-height: .84; text-tr
   content: '';
   position: absolute;
   inset: 0;
-  background: #cc4836;
-  clip-path: polygon(evenodd,
-    0% 9%, 10% 4%, 29% 2%, 53% 3%, 77% 0%, 98% 2%,
-    99% 22%, 98.5% 52%, 100% 89%, 95% 97%, 71% 100%, 39% 98%,
-    13% 100%, 2% 96%, 1% 71%, 2% 41%, 0% 9%,
-    .8% 10%, 2.8% 41%, 1.9% 71%, 2.8% 95%, 13% 99%, 39% 97%,
-    71% 99%, 95% 96%, 99.2% 88%, 97.7% 52%, 98.2% 22%, 97.3% 3%,
-    77% 1%, 53% 4%, 29% 3%, 10% 5%, .8% 10%);
+  border: 2px solid #dd5239;
+  border-radius: 14% 2% 10% 2% / 6% 12% 5% 12%;
+  transform: skewX(.7deg) rotate(-.35deg);
   pointer-events: none;
 }
 .hero-role { margin-top: 12px; }
@@ -345,9 +340,8 @@ h1 { margin: 0; font-size: clamp(72px, 15.5vw, 205px); line-height: .84; text-tr
 .hero .intro { font-weight: 650; }
 .hero-portrait {
   position: absolute;
-  left: 0;
-  top: 50%;
-  width: 94px;
+  top: 28%;
+  width: 76px;
   aspect-ratio: 1;
   overflow: hidden;
   border: 5px solid #e86143;
@@ -355,35 +349,39 @@ h1 { margin: 0; font-size: clamp(72px, 15.5vw, 205px); line-height: .84; text-tr
   background: var(--coral);
   box-shadow: 2px 3px 0 var(--ink);
   transform: translateY(-50%);
+  animation: portrait-sway 7s ease-in-out infinite;
 }
+.portrait-left { left: 0; }
+.portrait-right { right: 0; animation-delay: -3.5s; }
 .hero-portrait img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   scale: 1.24;
-  transform-origin: 51% 38%;
-  animation: portrait-sway 7s ease-in-out infinite;
 }
 @keyframes portrait-sway {
-  0%, 100% { rotate: -2deg; translate: -1px 0; }
-  50% { rotate: 2deg; translate: 1px -2px; }
+  0%, 100% { rotate: -2deg; translate: 0 -5px; }
+  50% { rotate: 2deg; translate: 0 5px; }
 }
 @media (max-width: 600px) {
   .hero-introduction {
-    display: flex;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
     align-items: center;
-    gap: 13px;
+    gap: 9px;
     padding: 0;
-    text-align: left;
+    text-align: center;
   }
   .hero-portrait {
     position: static;
-    width: 60px;
-    flex: 0 0 60px;
+    width: 48px;
     border-width: 4px;
     transform: none;
   }
+  .portrait-left { grid-column: 1; grid-row: 1; }
+  .portrait-right { grid-column: 3; grid-row: 1; }
+  .hero-introduction .intro { grid-column: 2; grid-row: 1; }
 }
 .work { --work-heading-height: clamp(62px, 8vw, 92px); }
 .work-heading { position: sticky; top: 0; z-index: 2; min-height: var(--work-heading-height); background: var(--paper); }
@@ -501,6 +499,7 @@ h1 { margin: 0; font-size: clamp(72px, 15.5vw, 205px); line-height: .84; text-tr
 }
 
 @media (min-width: 1041px) {
+  .hero-copy { width: min(100%, 1200px); }
   .hero { padding-top: clamp(28px, 3vw, 46px); }
   .hero-title-frame {
     width: clamp(350px, 29vw, 440px);
@@ -517,17 +516,18 @@ h1 { margin: 0; font-size: clamp(72px, 15.5vw, 205px); line-height: .84; text-tr
   .hero-introduction {
     width: 100%;
     margin-top: clamp(35px, 4vw, 57px);
-    padding-inline: clamp(110px, 10vw, 145px);
+    padding-inline: clamp(84px, 7vw, 96px);
   }
   .hero .intro {
-    max-width: 29ch;
-    font-size: clamp(31px, 3vw, 46px);
+    max-width: none;
+    font-size: clamp(27px, 2.45vw, 38px);
     line-height: 1.15;
     text-wrap: balance;
   }
   .hero-portrait {
-    top: 30%;
-    left: clamp(-58px, calc(745px - 55vw), 0px);
+    top: 14%;
     width: 82px;
   }
+  .portrait-left { left: clamp(-52px, calc(670px - 53vw), 0px); }
+  .portrait-right { right: clamp(-52px, calc(670px - 53vw), 0px); }
 }

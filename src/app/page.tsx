@@ -34,15 +34,17 @@ export default function Home() {
               <p className="hero-role mono">{profile.role} · Computer science &amp; engineering</p>
             </InversionLens>
             <div className="hero-introduction">
-              <div className="hero-portrait">
-                <Image
-                  src="/vedant-portrait.jpg"
-                  alt="Vedant Hippalgave"
-                  width={1080}
-                  height={1080}
-                  sizes="(max-width: 600px) 60px, (max-width: 1040px) 94px, 82px"
-                />
-              </div>
+              {['left', 'right'].map((side) => (
+                <div className={`hero-portrait portrait-${side}`} key={side}>
+                  <Image
+                    src="/vedant-portrait.jpg"
+                    alt={side === 'left' ? 'Vedant Hippalgave' : ''}
+                    width={1080}
+                    height={1080}
+                    sizes="(max-width: 600px) 48px, (max-width: 1040px) 76px, 82px"
+                  />
+                </div>
+              ))}
               <p className="intro">{profile.intro}</p>
             </div>
             <div className="actions">
