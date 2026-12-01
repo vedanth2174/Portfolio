@@ -1,19 +1,19 @@
 # Repository Guidelines
 
-This repository is intended for a Next.js portfolio that presents the owner’s projects, background, skills, and contact information. The layout and commands below apply once the Next.js app is scaffolded.
+This Next.js portfolio presents projects, background, skills, and contact information. The site uses the App Router and TypeScript.
 
 ## Project Structure
 
 - Use `src/app/` for App Router pages, layouts, and global styles. Keep the portfolio entry point in `src/app/page.tsx`.
-- Put reusable UI in `src/components/` and editable portfolio content in `src/content/`. Keep project descriptions, skills, and contact links together so they can be updated without editing layout code.
-- Store public images and downloadable assets in `public/`. Consult `design.md` and the supplied inspiration image when they are available. Use GPT Taste for design work when the skill is available.
+- Edit profile details, project descriptions, skills, and contact information in `src/content/portfolio.ts`. Put shared UI in `src/components/` when multiple pages need it.
+- Store public images and downloads in `public/`. For design changes, use the supplied references and the Taste Skill (`design-taste-frontend`).
 
 ## Build, Test, and Development Commands
 
 - `npm install` installs dependencies from `package.json`.
 - `npm run dev` starts the local development server, normally at `http://localhost:3000`.
 - `npm run build` checks the production build. `npm start` serves that build locally.
-- `npm run lint` runs lint checks once an ESLint script is configured in `package.json`.
+- `npm run lint` runs ESLint with the Next.js and TypeScript rules.
 
 ## Coding Style and Naming
 
