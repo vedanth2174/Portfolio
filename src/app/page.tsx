@@ -19,7 +19,10 @@ export default function Home() {
         <section className="hero wrap" aria-labelledby="intro">
           <div className="hero-copy">
             <p className="hero-role mono">{profile.role} · Computer science &amp; engineering</p>
-            <h1 id="intro">{firstName} <span>{lastName.join(' ')}</span></h1>
+            <h1 id="intro">
+              <span className="name-line">{firstName}</span>{' '}
+              <span className="name-line">{lastName.join(' ')}</span>
+            </h1>
             <p className="intro">{profile.intro}</p>
             <div className="actions">
               <a className="button dark" href="#work">View my work <span aria-hidden="true">↘</span></a>
