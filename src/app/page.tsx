@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { profile, projects, skillGroups } from '../content/portfolio';
 import { EmailContact } from '../components/EmailContact';
 import { InversionLens } from '../components/InversionLens';
@@ -26,13 +27,24 @@ export default function Home() {
               <div className="hero-title-frame">
                 <a className="hero-sticker sticker-work mono" href="#work">Built projects <span className="sticker-arrow" aria-hidden="true">↘</span></a>
                 <a className="hero-sticker sticker-source mono" href={profile.links[0].href}>Find me on GitHub <span className="sticker-arrow" aria-hidden="true">↙</span></a>
-                <span className="hero-sticker sticker-backend">Full-stack developer <span className="sticker-arrow" aria-hidden="true">↗</span></span>
+                <span className="hero-sticker sticker-backend">Software Developer <span className="sticker-arrow" aria-hidden="true">↗</span></span>
                 <h1 id="intro"><span className="name-line">{firstName}</span></h1>
                 <span className="hero-sticker sticker-location">Pune <span className="sticker-arrow" aria-hidden="true">↖</span></span>
               </div>
               <p className="hero-role mono">{profile.role} · Computer science &amp; engineering</p>
             </InversionLens>
-            <p className="intro">{profile.intro}</p>
+            <div className="hero-introduction">
+              <div className="hero-portrait">
+                <Image
+                  src="/vedant-portrait.jpg"
+                  alt="Vedant Hippalgave"
+                  width={1080}
+                  height={1080}
+                  sizes="(max-width: 600px) 60px, 94px"
+                />
+              </div>
+              <p className="intro">{profile.intro}</p>
+            </div>
             <div className="actions">
               <a className="button dark" href="#work">View my work <span aria-hidden="true">↘</span></a>
               <a className="button outline" href={profile.resume}>View résumé <span aria-hidden="true">↗</span></a>
