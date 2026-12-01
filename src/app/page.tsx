@@ -2,9 +2,10 @@ import { profile, projects, skillGroups } from '../content/portfolio';
 import { EmailContact } from '../components/EmailContact';
 import { HeroLens } from '../components/HeroLens';
 import { ProjectStack } from '../components/ProjectStack';
+import { ContactForm } from '../components/ContactForm';
 
 export default function Home() {
-  const [firstName, ...lastName] = profile.name.split(' ');
+  const [firstName] = profile.name.split(' ');
 
   return (
     <>
@@ -21,11 +22,13 @@ export default function Home() {
         <section className="hero wrap" aria-labelledby="intro">
           <div className="hero-copy">
             <HeroLens>
+              <p className="hero-greeting">Hi, I’m</p>
+              <div className="hero-title-frame">
+                <span className="hero-sticker sticker-backend mono" aria-hidden="true">Backend focused</span>
+                <h1 id="intro"><span className="name-line">{firstName}</span></h1>
+                <span className="hero-sticker sticker-fullstack mono" aria-hidden="true">Full-stack dev</span>
+              </div>
               <p className="hero-role mono">{profile.role} · Computer science &amp; engineering</p>
-              <h1 id="intro">
-                <span className="name-line">{firstName}</span>{' '}
-                <span className="name-line">{lastName.join(' ')}</span>
-              </h1>
             </HeroLens>
             <p className="intro">{profile.intro}</p>
             <div className="actions">
@@ -33,10 +36,9 @@ export default function Home() {
               <a className="button outline" href={profile.resume}>View résumé <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <a className="hero-note mono" href="#about">Backend-focused<br />full-stack developer <span aria-hidden="true">↘</span></a>
         </section>
         <section className="work wrap section" id="work" aria-labelledby="work-title">
-          <h2 id="work-title">Work</h2>
+          <div className="work-heading"><h2 id="work-title">Work</h2></div>
           <ProjectStack>
             {projects.map((project) => (
               <article className={`project ${project.theme}`} key={project.slug} id={project.slug}>
@@ -88,9 +90,17 @@ export default function Home() {
       </main>
       <footer className="closing" id="contact">
         <div className="wrap">
-          <div className="contact-card">
+          <div className="contact-intro">
+            <div className="smile-sticker" aria-hidden="true"><i /><i /><b /></div>
             <h2>Let’s talk.</h2>
-            <EmailContact email={profile.email} />
+            <p>Have a project in mind or a question about my work? Send me a note.</p>
+          </div>
+          <div className="contact-card">
+            <ContactForm />
+            <details className="contact-email">
+              <summary>Email me directly</summary>
+              <EmailContact email={profile.email} />
+            </details>
             <ul className="link-list" aria-label="Social and résumé links">
               {profile.links.map((link) => <li key={link.href}><a href={link.href}>{link.label} <span aria-hidden="true">↗</span></a></li>)}
               <li><a href={profile.resume}>Résumé <span aria-hidden="true">↗</span></a></li>

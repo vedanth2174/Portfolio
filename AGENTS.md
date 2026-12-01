@@ -23,6 +23,10 @@ Use TypeScript, two-space indentation, and PascalCase component names such as `P
 
 Before opening a pull request, build the app and check project links, contact links, keyboard navigation, and the mobile and desktop layouts. No automated test runner or coverage threshold is established. If tests are added, use colocated `*.test.ts` or `*.test.tsx` files and document the test command.
 
+## Contact Inbox
+
+The contact form writes messages to `.portfolio-inbox/messages.jsonl` by default. For a hosted Node.js deployment, set `CONTACT_INBOX_DIR` to a private, writable directory on persistent storage. Keep inbox files out of Git and public assets.
+
 ## Commits and Pull Requests
 
 Use short, imperative commit subjects such as `Add featured projects section`. In pull requests, summarize the change, list the checks performed, link related issues when available, and include screenshots for visible changes.
