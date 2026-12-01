@@ -369,7 +369,7 @@ details p { margin-top: 4px; }
 }
 
 body {
-  background-image: repeating-linear-gradient(to bottom, transparent 0 33px, #000 33px 34px);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 33px, #b4b4b4 33px 34px);
   background-size: auto;
 }
 h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: .005em; }
