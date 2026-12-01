@@ -1,4 +1,5 @@
 import { profile, projects, skills } from '../content/portfolio';
+import { EmailContact } from '../components/EmailContact';
 
 export default function Home() {
   return (
@@ -44,7 +45,7 @@ export default function Home() {
         </section>
         <section className="work wrap section" id="work" aria-labelledby="work-title">
           <p className="mono eyebrow">PORTFOLIO</p>
-          <h2 id="work-title">Selected work</h2>
+          <h2 id="work-title">Work</h2>
           <div className="projects">
             {projects.map((project) => (
               <article className="project" key={project.slug} id={project.slug}>
@@ -82,7 +83,7 @@ export default function Home() {
       <footer className="closing" id="contact">
         <div className="wrap">
           <p className="mono eyebrow">CONTACT</p><h2>Let’s talk.</h2>
-          <a className="email" href={`mailto:${profile.email}`}>{profile.email} <span aria-hidden="true">↗</span></a>
+          <EmailContact email={profile.email} />
           <ul className="link-list" aria-label="Social and résumé links">
             {profile.links.map((link) => <li key={link.href}><a href={link.href}>{link.label} <span aria-hidden="true">↗</span></a></li>)}
             <li><a href={profile.resume}>Résumé <span aria-hidden="true">↗</span></a></li>
