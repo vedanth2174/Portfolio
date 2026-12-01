@@ -78,7 +78,8 @@ nav > a:not(.button):hover, .footer-line a:hover { text-decoration: underline; t
   to { opacity: 1; translate: 0 0; }
 }
 .mono { font: 500 12px/1.5 var(--mono); }
-.hero-role { display: inline-block; padding: 7px 12px; border: 1px solid var(--ink); background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); }
+.hero-role { display: inline-block; padding-inline: 8px; text-transform: uppercase; letter-spacing: .09em; }
+.hero-role::before { content: ''; display: inline-block; width: .65em; aspect-ratio: 1; margin-right: .65em; border-radius: 50%; background: #2459b9; }
 .inversion-lens { position: relative; }
 .inversion-window { display: none; }
 @media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -293,7 +294,7 @@ body {
 }
 h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: .005em; }
 .wordmark { font: 400 clamp(22px, 3vw, 36px)/1 var(--display); letter-spacing: .015em; }
-h1 { margin: 0; font-size: clamp(88px, 19vw, 210px); line-height: .84; }
+h1 { margin: 0; font-size: clamp(79px, 17vw, 226px); line-height: .84; text-transform: uppercase; }
 .hero-greeting, .contact-intro p { font: 400 clamp(21px, 3vw, 30px)/1.4 var(--hand); }
 .hero-greeting { margin-bottom: 12px; }
 .hero-title-frame {
@@ -316,7 +317,7 @@ h1 { margin: 0; font-size: clamp(88px, 19vw, 210px); line-height: .84; }
     77% 1%, 53% 4%, 29% 3%, 10% 5%, .8% 10%);
   pointer-events: none;
 }
-.hero-role { margin-top: 20px; background: #fae4a2; }
+.hero-role { margin-top: 12px; }
 .hero-sticker {
   position: absolute;
   z-index: 1;
@@ -384,12 +385,12 @@ h1 { margin: 0; font-size: clamp(88px, 19vw, 210px); line-height: .84; }
 }
 .hero-title-frame { margin-block: 34px 28px; }
 .hero-sticker { z-index: 2; }
-.sticker-work, .sticker-source { top: 0; border-radius: 999px; border: 2px solid #fffdf4; }
-.sticker-work { left: 0; background: #a9d4cb; transform: translate(-75%, -40%) rotate(-9deg); }
-.sticker-source { right: 0; background: #f5e6b3; transform: translate(75%, -48%) rotate(8deg); }
-.sticker-backend, .sticker-fullstack { bottom: 0; font: 400 clamp(15px, 2vw, 24px)/1.05 var(--hand); }
-.sticker-backend { left: 0; background: var(--yellow); transform: translate(-76%, 20%) rotate(-6deg); }
-.sticker-fullstack { right: 0; background: var(--coral); transform: translate(76%, 14%) rotate(6deg); }
+.sticker-work, .sticker-source { top: 0; border-radius: 999px; border: 2px solid #fffdf4; text-transform: uppercase; box-shadow: 0 4px 8px #251c2530; }
+.sticker-work { left: 0; background: #a9d4cb; transform: translate(-86%, -125%) rotate(-9deg); }
+.sticker-source { right: 0; background: #f5e6b3; transform: translate(80%, -132%) rotate(8deg); }
+.sticker-backend, .sticker-location { bottom: 0; font: 400 clamp(15px, 2vw, 24px)/1.05 var(--hand); box-shadow: 1px 5px 8px #251c2526; }
+.sticker-backend { left: 0; background: var(--yellow); transform: translate(-82%, 55%) rotate(-6deg); }
+.sticker-location { right: 0; background: #a9d4cb; transform: translate(96%, 55%) rotate(4deg); }
 .sticker-work:hover, .sticker-source:hover { text-decoration: underline; text-underline-offset: 3px; }
 .contact-lens { --lens-size: clamp(130px, 18vw, 215px); width: fit-content; margin: 0 auto 28px; }
 .smile-sticker span::before, .smile-sticker span::after {
@@ -409,13 +410,13 @@ h1 { margin: 0; font-size: clamp(88px, 19vw, 210px); line-height: .84; }
   .sticker-work { transform: translate(-25%, -65%) rotate(-8deg); }
   .sticker-source { transform: translate(24%, -68%) rotate(7deg); }
   .sticker-backend { transform: translate(-18%, 40%) rotate(-6deg); }
-  .sticker-fullstack { transform: translate(19%, 36%) rotate(6deg); }
+  .sticker-location { transform: translate(19%, 36%) rotate(4deg); }
 }
 @media (max-width: 500px) {
   .hero-title-frame { margin-block: 46px 35px; }
   .sticker-work { transform: translate(-8%, -92%) rotate(-7deg); }
   .sticker-source { transform: translate(7%, -96%) rotate(5deg); }
   .sticker-backend { transform: translate(-5%, 53%) rotate(-5deg); }
-  .sticker-fullstack { transform: translate(6%, 49%) rotate(5deg); }
+  .sticker-location { transform: translate(6%, 49%) rotate(4deg); }
   .hero-sticker { padding-inline: 8px; }
 }

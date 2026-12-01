@@ -22,13 +22,13 @@ export default function Home() {
         <section className="hero wrap" aria-labelledby="intro">
           <div className="hero-copy">
             <InversionLens>
-              <p className="hero-greeting">Hi, I’m</p>
+              <p className="hero-greeting">My name is</p>
               <div className="hero-title-frame">
                 <a className="hero-sticker sticker-work mono" href="#work">Built projects ↘</a>
                 <a className="hero-sticker sticker-source mono" href={profile.links[0].href}>Find me on GitHub ↗</a>
-                <span className="hero-sticker sticker-backend">Backend first</span>
+                <span className="hero-sticker sticker-backend">Full-stack developer <span aria-hidden="true">↗</span></span>
                 <h1 id="intro"><span className="name-line">{firstName}</span></h1>
-                <span className="hero-sticker sticker-fullstack">Full-stack dev</span>
+                <span className="hero-sticker sticker-location"><span aria-hidden="true">↖</span> Pune</span>
               </div>
               <p className="hero-role mono">{profile.role} · Computer science &amp; engineering</p>
             </InversionLens>
