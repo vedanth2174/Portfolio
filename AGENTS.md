@@ -25,7 +25,7 @@ Before opening a pull request, build the app and check project links, contact li
 
 ## Contact Inbox
 
-The contact form writes messages to `.portfolio-inbox/messages.jsonl` by default. For a hosted Node.js deployment, set `CONTACT_INBOX_DIR` to a private, writable directory on persistent storage. Keep inbox files out of Git and public assets.
+Set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in the hosting provider’s server environment to deliver contact messages to the portfolio email. Use a Resend-authorized sender. Replies go to the visitor’s email address. Without either email setting, the form writes to `.portfolio-inbox/messages.jsonl`. Set `CONTACT_INBOX_DIR` to a private, writable directory on persistent storage if using the file inbox after deployment.
 
 ## Commits and Pull Requests
 

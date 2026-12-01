@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { FaFileAlt, FaGithub, FaHome, FaLinkedin } from 'react-icons/fa';
+import { FaFileAlt, FaGithub, FaHome, FaLinkedin, FaTerminal } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
 import { certificates, profile, projects, skillGroups } from '../content/portfolio';
 import { EmailContact } from '../components/EmailContact';
@@ -62,17 +62,12 @@ export default function Home() {
               <p className="hero-role mono">{profile.role} · Computer science &amp; engineering</p>
             </InversionLens>
             <div className="hero-introduction">
-              {['left', 'right'].map((side) => (
-                <div className={`hero-portrait portrait-${side}`} key={side}>
-                  <Image
-                    src="/vedant-portrait.jpg"
-                    alt={side === 'left' ? 'Vedant Hippalgave' : ''}
-                    width={1080}
-                    height={1080}
-                    unoptimized
-                  />
-                </div>
-              ))}
+              <div className="hero-portrait portrait-left">
+                <Image src="/vedant-portrait.jpg" alt={profile.name} width={1080} height={1080} unoptimized />
+              </div>
+              <a className="hero-portrait portrait-right developer-sticker" href="#queueforge" aria-label="Explore QueueForge, my background job processor">
+                <FaTerminal aria-hidden="true" />
+              </a>
               <p className="intro">{profile.intro}</p>
             </div>
             <div className="actions">

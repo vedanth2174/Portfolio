@@ -452,6 +452,15 @@ h1 { margin: 0; font-size: clamp(72px, 15.5vw, 205px); line-height: .84; text-tr
 }
 .portrait-left { left: 20px; }
 .portrait-right { right: 20px; animation-delay: -3.5s; }
+.developer-sticker {
+  display: grid;
+  place-items: center;
+  background: var(--teal);
+  border-color: var(--mint);
+  color: white;
+  font-size: clamp(16px, 3vw, 32px);
+}
+.developer-sticker:hover { background: var(--ink); }
 .hero-portrait img {
   display: block;
   width: 100%;
