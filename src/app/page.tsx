@@ -1,6 +1,7 @@
 import { profile, projects, skillGroups } from '../content/portfolio';
 import { EmailContact } from '../components/EmailContact';
 import { HeroLens } from '../components/HeroLens';
+import { ProjectStack } from '../components/ProjectStack';
 
 export default function Home() {
   const [firstName, ...lastName] = profile.name.split(' ');
@@ -36,9 +37,10 @@ export default function Home() {
         </section>
         <section className="work wrap section" id="work" aria-labelledby="work-title">
           <h2 id="work-title">Work</h2>
-          <div className="projects">
+          <ProjectStack>
             {projects.map((project) => (
               <article className={`project ${project.theme}`} key={project.slug} id={project.slug}>
+                <span className="project-tab mono" aria-hidden="true">{project.title}</span>
                 <div className="project-copy">
                   <p className="mono eyebrow">{project.category}</p>
                   <h3>{project.title}</h3>
@@ -60,7 +62,7 @@ export default function Home() {
                 </div>
               </article>
             ))}
-          </div>
+          </ProjectStack>
         </section>
         <section className="about section wrap" id="about" aria-labelledby="about-title">
           <div>
