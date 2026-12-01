@@ -40,7 +40,7 @@ export default function Home() {
                   alt="Vedant Hippalgave"
                   width={1080}
                   height={1080}
-                  sizes="(max-width: 600px) 60px, 94px"
+                  sizes="(max-width: 600px) 60px, (max-width: 1040px) 94px, 82px"
                 />
               </div>
               <p className="intro">{profile.intro}</p>

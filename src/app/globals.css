@@ -1,8 +1,8 @@
 :root {
-  --paper: #faf6ed;
-  --ink: #251c25;
-  --muted: #594f57;
-  --line: #cfc3b8;
+  --paper: #f6f6f3;
+  --ink: #1c1915;
+  --muted: #514e48;
+  --line: #cecdc8;
   --coral: #ff967d;
   --teal: #17594e;
   --yellow: #ffce68;
@@ -296,7 +296,7 @@ details p { margin-top: 4px; }
 }
 
 body {
-  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, #d9cfc477 31px 32px);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 33px, #cdcfc9 33px 34px);
   background-size: auto;
 }
 h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: .005em; }
@@ -498,4 +498,36 @@ h1 { margin: 0; font-size: clamp(72px, 15.5vw, 205px); line-height: .84; text-tr
 @media (max-width: 500px) {
   .hero-sticker { font-size: 9px; }
   .sticker-backend, .sticker-location { font-size: 12px; }
+}
+
+@media (min-width: 1041px) {
+  .hero { padding-top: clamp(28px, 3vw, 46px); }
+  .hero-title-frame {
+    width: clamp(350px, 29vw, 440px);
+    margin-block: 28px 17px;
+    padding: 16px 0 24px;
+  }
+  .hero-title-frame h1 { font-size: clamp(165px, 15vw, 226px); }
+  .hero-title-frame .name-line {
+    left: 50%;
+    width: max-content;
+    margin-inline: 0;
+    transform: translateX(-50%) scaleX(.68);
+  }
+  .hero-introduction {
+    width: 100%;
+    margin-top: clamp(35px, 4vw, 57px);
+    padding-inline: clamp(110px, 10vw, 145px);
+  }
+  .hero .intro {
+    max-width: 29ch;
+    font-size: clamp(31px, 3vw, 46px);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .hero-portrait {
+    top: 30%;
+    left: clamp(-58px, calc(745px - 55vw), 0px);
+    width: 82px;
+  }
 }
