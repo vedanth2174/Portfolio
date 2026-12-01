@@ -102,6 +102,8 @@ nav > a:not(.button):hover, .footer-line a:hover { text-decoration: underline; t
   .inversion-lens[data-lens-active='true'] .inversion-window {
     opacity: 1;
     scale: 1;
+    transition-duration: 480ms, 650ms;
+    transition-timing-function: linear, cubic-bezier(.42, 0, .38, 1);
   }
 }
 h1, h2 { line-height: .98; letter-spacing: -.085em; font-weight: 850; }
