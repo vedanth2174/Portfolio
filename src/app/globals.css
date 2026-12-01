@@ -386,11 +386,25 @@ h1 { margin: 0; font-size: clamp(79px, 17vw, 226px); line-height: .84; text-tran
 .hero-title-frame { margin-block: 34px 28px; }
 .hero-sticker { z-index: 2; }
 .sticker-work, .sticker-source { top: 0; border-radius: 999px; border: 2px solid #fffdf4; text-transform: uppercase; box-shadow: 0 4px 8px #251c2530; }
-.sticker-work { left: 0; background: #a9d4cb; transform: translate(-86%, -125%) rotate(-9deg); }
-.sticker-source { right: 0; background: #f5e6b3; transform: translate(80%, -132%) rotate(8deg); }
+.sticker-work { background: #a9d4cb; rotate: -7deg; }
+.sticker-source { background: #f5e6b3; rotate: 7deg; }
 .sticker-backend, .sticker-location { bottom: 0; font: 400 clamp(15px, 2vw, 24px)/1.05 var(--hand); box-shadow: 1px 5px 8px #251c2526; }
-.sticker-backend { left: 0; background: var(--yellow); transform: translate(-82%, 55%) rotate(-6deg); }
-.sticker-location { right: 0; background: #a9d4cb; transform: translate(96%, 55%) rotate(4deg); }
+.sticker-backend { background: var(--yellow); rotate: -6deg; }
+.sticker-location { background: #a9d4cb; rotate: 4deg; }
+.sticker-work, .sticker-backend { right: calc(100% + 25px); }
+.sticker-source, .sticker-location { left: calc(100% + 25px); }
+.sticker-work, .sticker-source { top: -25px; }
+.sticker-backend, .sticker-location { bottom: -25px; }
+.sticker-arrow {
+  position: absolute;
+  color: var(--ink);
+  font: 500 25px/1 var(--mono);
+  pointer-events: none;
+}
+.sticker-work .sticker-arrow, .sticker-backend .sticker-arrow { left: calc(100% + 1px); }
+.sticker-source .sticker-arrow, .sticker-location .sticker-arrow { right: calc(100% + 1px); }
+.sticker-work .sticker-arrow, .sticker-source .sticker-arrow { bottom: -11px; }
+.sticker-backend .sticker-arrow, .sticker-location .sticker-arrow { top: -11px; }
 .sticker-work:hover, .sticker-source:hover { text-decoration: underline; text-underline-offset: 3px; }
 .contact-lens { --lens-size: clamp(130px, 18vw, 215px); width: fit-content; margin: 0 auto 28px; }
 .smile-sticker span::before, .smile-sticker span::after {
@@ -406,17 +420,19 @@ h1 { margin: 0; font-size: clamp(79px, 17vw, 226px); line-height: .84; text-tran
 .smile-sticker span::after { right: 20%; }
 .smile-sticker b { z-index: 1; }
 
-@media (max-width: 850px) {
-  .sticker-work { transform: translate(-25%, -65%) rotate(-8deg); }
-  .sticker-source { transform: translate(24%, -68%) rotate(7deg); }
-  .sticker-backend { transform: translate(-18%, 40%) rotate(-6deg); }
-  .sticker-location { transform: translate(19%, 36%) rotate(4deg); }
+@media (max-width: 1040px) {
+  .hero-title-frame { margin-block: 82px 63px; }
+  .sticker-work, .sticker-source { top: auto; bottom: calc(100% + 21px); }
+  .sticker-backend, .sticker-location { top: calc(100% + 21px); bottom: auto; }
+  .sticker-work, .sticker-backend { left: 0; right: auto; }
+  .sticker-source, .sticker-location { right: 0; left: auto; }
+  .sticker-work .sticker-arrow, .sticker-backend .sticker-arrow { left: auto; right: 9px; }
+  .sticker-source .sticker-arrow, .sticker-location .sticker-arrow { right: auto; left: 9px; }
+  .sticker-work .sticker-arrow, .sticker-source .sticker-arrow { top: calc(100% + 1px); bottom: auto; }
+  .sticker-backend .sticker-arrow, .sticker-location .sticker-arrow { bottom: calc(100% + 1px); top: auto; }
 }
 @media (max-width: 500px) {
-  .hero-title-frame { margin-block: 46px 35px; }
-  .sticker-work { transform: translate(-8%, -92%) rotate(-7deg); }
-  .sticker-source { transform: translate(7%, -96%) rotate(5deg); }
-  .sticker-backend { transform: translate(-5%, 53%) rotate(-5deg); }
-  .sticker-location { transform: translate(6%, 49%) rotate(4deg); }
+  .hero-title-frame { margin-block: 70px 54px; }
   .hero-sticker { padding-inline: 8px; }
+  .sticker-arrow { font-size: 20px; }
 }

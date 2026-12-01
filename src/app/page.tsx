@@ -24,11 +24,11 @@ export default function Home() {
             <InversionLens>
               <p className="hero-greeting">My name is</p>
               <div className="hero-title-frame">
-                <a className="hero-sticker sticker-work mono" href="#work">Built projects ↘</a>
-                <a className="hero-sticker sticker-source mono" href={profile.links[0].href}>Find me on GitHub ↗</a>
-                <span className="hero-sticker sticker-backend">Full-stack developer <span aria-hidden="true">↗</span></span>
+                <a className="hero-sticker sticker-work mono" href="#work">Built projects <span className="sticker-arrow" aria-hidden="true">↘</span></a>
+                <a className="hero-sticker sticker-source mono" href={profile.links[0].href}>Find me on GitHub <span className="sticker-arrow" aria-hidden="true">↙</span></a>
+                <span className="hero-sticker sticker-backend">Full-stack developer <span className="sticker-arrow" aria-hidden="true">↗</span></span>
                 <h1 id="intro"><span className="name-line">{firstName}</span></h1>
-                <span className="hero-sticker sticker-location"><span aria-hidden="true">↖</span> Pune</span>
+                <span className="hero-sticker sticker-location">Pune <span className="sticker-arrow" aria-hidden="true">↖</span></span>
               </div>
               <p className="hero-role mono">{profile.role} · Computer science &amp; engineering</p>
             </InversionLens>
