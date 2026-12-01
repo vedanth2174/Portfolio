@@ -34,7 +34,13 @@ nav > a:not(.button):hover, .figure-footer a:hover, .footer-line a:hover { text-
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 h1 { margin-block: 22px 20px; font-size: clamp(40px, 5.15vw, 78px); font-weight: 620; line-height: 1.05; letter-spacing: -.072em; }
 .muted { color: #636660; }
-mark { color: inherit; background: var(--lime); padding-inline: .05em .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hero mark {
+  color: inherit;
+  background: linear-gradient(to bottom, transparent 20%, var(--lime) 20% 94%, transparent 94%);
+  padding-inline: .05em .1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .intro, .section-intro { color: var(--muted); max-width: 53ch; }
 .actions { gap: 12px; margin-top: 28px; }
 .mono { font: 500 12px/1.45 var(--mono); }
