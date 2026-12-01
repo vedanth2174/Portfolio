@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import { FaFileAlt, FaGithub, FaHome, FaLinkedin } from 'react-icons/fa';
+import { SiLeetcode } from 'react-icons/si';
 import { profile, projects, skillGroups } from '../content/portfolio';
 import { EmailContact } from '../components/EmailContact';
 import { InversionLens } from '../components/InversionLens';
@@ -7,16 +9,34 @@ import { ContactForm } from '../components/ContactForm';
 
 export default function Home() {
   const [firstName] = profile.name.split(' ');
+  const profileIcons = { GitHub: FaGithub, LinkedIn: FaLinkedin, LeetCode: SiLeetcode };
 
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="site-header wrap" id="top">
-        <a className="wordmark" href="#top">{profile.name}<span>.</span></a>
-        <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a className="button dark" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      <header className="site-header" id="top">
+        <nav className="site-nav wrap" aria-label="Main navigation">
+          <div className="nav-sections">
+            <a className="nav-icon nav-home" href="#top" aria-label="Home" title="Home"><FaHome aria-hidden="true" /></a>
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+          </div>
+          <div className="nav-end">
+            <ul className="nav-profiles" aria-label="Profile links">
+              {profile.links.map((link) => {
+                const Icon = profileIcons[link.label];
+                return (
+                  <li key={link.href}>
+                    <a className={`nav-icon nav-${link.label.toLowerCase()}`} href={link.href} aria-label={link.label} title={link.label}>
+                      <Icon aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+              <li><a className="nav-icon nav-resume" href={profile.resume} aria-label="Résumé" title="Résumé"><FaFileAlt aria-hidden="true" /></a></li>
+            </ul>
+            <a className="button dark" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+          </div>
         </nav>
       </header>
       <main id="main">

@@ -10,7 +10,7 @@ export const profile = {
     { label: 'GitHub', href: 'https://github.com/vedanth2174' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/vedanthippalgave' },
     { label: 'LeetCode', href: 'https://leetcode.com/u/Vedant1117/' },
-  ],
+  ] as const,
   resume: 'https://drive.google.com/file/d/1m0epBNkNxit6OGp7XHImDbhbXPXoR8Vz/view?usp=sharing',
 };
 
