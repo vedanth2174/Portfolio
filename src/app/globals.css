@@ -61,15 +61,16 @@ nav > a:not(.button):hover, .footer-line a:hover { text-decoration: underline; t
   position: relative;
   display: grid;
   justify-items: center;
-  align-content: center;
+  align-content: start;
   gap: 34px;
   min-height: calc(100svh - 76px);
-  padding-block: clamp(64px, 10vw, 120px);
+  padding-block: clamp(38px, 6vw, 86px) clamp(64px, 10vw, 120px);
   text-align: center;
 }
 .hero-copy { width: min(100%, 980px); }
-.hero-copy > * { animation: hero-arrive .62s cubic-bezier(.2, .75, .3, 1) both; }
-.hero-copy > h1 { animation: none; }
+.hero-role, .hero-copy > .intro, .hero-copy > .actions {
+  animation: hero-arrive .62s cubic-bezier(.2, .75, .3, 1) both;
+}
 .hero-copy > .intro { animation-delay: .19s; }
 .hero-copy > .actions { animation-delay: .28s; }
 @keyframes hero-arrive {
@@ -78,6 +79,23 @@ nav > a:not(.button):hover, .footer-line a:hover { text-decoration: underline; t
 }
 .mono { font: 500 12px/1.5 var(--mono); }
 .hero-role { display: inline-block; padding: 7px 12px; border: 1px solid var(--ink); background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); }
+.hero-lens { position: relative; }
+.hero-lens-window { display: none; }
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-lens[data-lens-active='true'] .hero-lens-window {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: var(--lens-x);
+    top: var(--lens-y);
+    width: clamp(84px, 10vw, 144px);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    backdrop-filter: invert(1);
+    outline: 1px solid #ffffff80;
+    pointer-events: none;
+  }
+}
 h1, h2 { line-height: .98; letter-spacing: -.085em; font-weight: 850; }
 h1 { margin: 24px 0 20px; font-size: clamp(54px, 9.8vw, 142px); }
 .name-line {
@@ -250,6 +268,7 @@ details p { margin-top: 4px; }
 }
 @media (min-width: 950px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
   .projects { row-gap: clamp(80px, 17vh, 180px); }
+  .projects:not(:has(details[open])) { padding-bottom: 132px; }
   .projects:not(:has(details[open])) > .project {
     position: sticky;
     top: var(--stack-offset, 24px);
@@ -264,11 +283,11 @@ details p { margin-top: 4px; }
     border-bottom: 1px solid currentColor;
   }
   .project:nth-child(2) {
-    --stack-offset: 54px;
+    --stack-offset: 62px;
     --stack-label: 76px;
   }
   .project:nth-child(3) {
-    --stack-offset: 84px;
+    --stack-offset: 100px;
     --stack-label: 130px;
   }
   .project:has(:focus-visible) { z-index: 1; }

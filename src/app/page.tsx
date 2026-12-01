@@ -1,5 +1,6 @@
 import { profile, projects, skillGroups } from '../content/portfolio';
 import { EmailContact } from '../components/EmailContact';
+import { HeroLens } from '../components/HeroLens';
 
 export default function Home() {
   const [firstName, ...lastName] = profile.name.split(' ');
@@ -18,11 +19,13 @@ export default function Home() {
       <main id="main">
         <section className="hero wrap" aria-labelledby="intro">
           <div className="hero-copy">
-            <p className="hero-role mono">{profile.role} · Computer science &amp; engineering</p>
-            <h1 id="intro">
-              <span className="name-line">{firstName}</span>{' '}
-              <span className="name-line">{lastName.join(' ')}</span>
-            </h1>
+            <HeroLens>
+              <p className="hero-role mono">{profile.role} · Computer science &amp; engineering</p>
+              <h1 id="intro">
+                <span className="name-line">{firstName}</span>{' '}
+                <span className="name-line">{lastName.join(' ')}</span>
+              </h1>
+            </HeroLens>
             <p className="intro">{profile.intro}</p>
             <div className="actions">
               <a className="button dark" href="#work">View my work <span aria-hidden="true">↘</span></a>
