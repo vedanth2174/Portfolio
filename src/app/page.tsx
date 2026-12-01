@@ -7,9 +7,28 @@ import { InversionLens } from '../components/InversionLens';
 import { ProjectStack } from '../components/ProjectStack';
 import { ContactForm } from '../components/ContactForm';
 
+function ProfileLinks() {
+  const icons = { GitHub: FaGithub, LinkedIn: FaLinkedin, LeetCode: SiLeetcode };
+
+  return (
+    <ul className="nav-profiles" aria-label="Profile links">
+      {profile.links.map((link) => {
+        const Icon = icons[link.label];
+        return (
+          <li key={link.href}>
+            <a className={`nav-icon nav-${link.label.toLowerCase()}`} href={link.href} aria-label={link.label} title={link.label}>
+              <Icon aria-hidden="true" />
+            </a>
+          </li>
+        );
+      })}
+      <li><a className="nav-icon nav-resume" href={profile.resume} aria-label="Résumé" title="Résumé"><FaFileAlt aria-hidden="true" /></a></li>
+    </ul>
+  );
+}
+
 export default function Home() {
   const [firstName] = profile.name.split(' ');
-  const profileIcons = { GitHub: FaGithub, LinkedIn: FaLinkedin, LeetCode: SiLeetcode };
 
   return (
     <>
@@ -22,19 +41,7 @@ export default function Home() {
             <a href="#about">About</a>
           </div>
           <div className="nav-end">
-            <ul className="nav-profiles" aria-label="Profile links">
-              {profile.links.map((link) => {
-                const Icon = profileIcons[link.label];
-                return (
-                  <li key={link.href}>
-                    <a className={`nav-icon nav-${link.label.toLowerCase()}`} href={link.href} aria-label={link.label} title={link.label}>
-                      <Icon aria-hidden="true" />
-                    </a>
-                  </li>
-                );
-              })}
-              <li><a className="nav-icon nav-resume" href={profile.resume} aria-label="Résumé" title="Résumé"><FaFileAlt aria-hidden="true" /></a></li>
-            </ul>
+            <ProfileLinks />
             <a className="button dark" href="#contact">Contact <span aria-hidden="true">↗</span></a>
           </div>
         </nav>
@@ -139,12 +146,26 @@ export default function Home() {
               <summary>Email me directly</summary>
               <EmailContact email={profile.email} />
             </details>
-            <ul className="link-list" aria-label="Social and résumé links">
-              {profile.links.map((link) => <li key={link.href}><a href={link.href}>{link.label} <span aria-hidden="true">↗</span></a></li>)}
-              <li><a href={profile.resume}>Résumé <span aria-hidden="true">↗</span></a></li>
-            </ul>
           </div>
-          <div className="footer-line"><span>{profile.name}</span><a href="#top">Back to top ↑</a></div>
+        </div>
+        <div className="footer-bottom">
+          <div className="wrap">
+            <div className="footer-main">
+              <div className="footer-brand">
+                <p className="footer-name">{profile.name}</p>
+                <p className="footer-role mono">Software Developer</p>
+              </div>
+              <div className="footer-nav">
+                <nav aria-label="Footer navigation">
+                  <a href="#about">About</a>
+                  <a href="#work">Work</a>
+                  <a href="#contact">Contact</a>
+                </nav>
+                <ProfileLinks />
+              </div>
+            </div>
+            <div className="footer-line"><span>© 2026 {profile.name}</span><a href="#top">Back to top ↑</a></div>
+          </div>
         </div>
       </footer>
     </>

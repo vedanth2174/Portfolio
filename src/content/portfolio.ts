@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Vedant Hippalgave',
   role: 'Final-year student',
-  intro: 'I build full-stack web applications, from storefronts to the backend systems that support them.',
+  intro: 'I build full-stack apps and the systems that power them.',
   about: 'I’m a final-year computer science and engineering student who focuses on backend development and builds across the stack. During my internship at Edgillence Video Solutions, I built APIs for industrial camera events, developed real-time dashboard components, and deployed containerized services on Azure. Outside work, I’ve built web applications and explored applied machine learning through research on detecting AI-generated images.',
   institution: 'Vishwakarma Institute of Information Technology',
   gpa: '8.69',
