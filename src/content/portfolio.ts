@@ -1,26 +1,58 @@
 export const profile = {
-  name: 'Your Name',
-  role: 'Frontend Developer',
-  intro: 'I build accessible web experiences with clean interfaces and thoughtful details.',
-  about: 'I enjoy turning ideas into web experiences that are clear to use and easy to maintain. My interests span interface design, responsive development, and the details that make a page feel polished.',
-  email: 'hello@example.com',
+  name: 'Vedant Hippalgave',
+  role: 'Final-year student',
+  intro: 'I build full-stack web applications, from storefronts to the backend systems that support them.',
+  about: 'I’m a final-year student at Vishwakarma Institute of Information Technology. My projects span e-commerce, reliable background job processing, and payment recovery workflows.',
+  institution: 'Vishwakarma Institute of Information Technology',
+  gpa: '8.69',
+  email: 'vedanthstudies@gmail.com',
+  links: [
+    { label: 'GitHub', href: 'https://github.com/vedanth2174' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/vedanthippalgave' },
+  ],
+  resume: 'https://drive.google.com/file/d/1m0epBNkNxit6OGp7XHImDbhbXPXoR8Vz/view?usp=sharing',
 };
 
 export const projects = [
   {
-    slug: 'fieldnotes', title: 'Fieldnotes', category: 'Web application', theme: 'fieldnotes',
-    headline: 'Make room for ideas.',
-    description: 'A personal workspace for collecting notes, organizing research, and finding ideas again.',
-    detail: 'The concept uses a compact sidebar and a focused reading area to keep navigation close while leaving room for long-form notes.',
-    skills: ['React', 'TypeScript', 'CSS'],
+    slug: 'queueforge',
+    title: 'QueueForge',
+    category: 'Backend systems',
+    theme: 'queueforge',
+    headline: 'Reliable background jobs.',
+    description: 'A PostgreSQL-backed job queue with a REST API, a worker, and a React dashboard.',
+    detail: 'Supports idempotent job submission, scheduled execution, retries, and worker lease recovery. The dashboard shows live queue health alongside a simulation lab and recorded benchmarks.',
+    skills: ['TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'React', 'GitHub Actions'],
+    links: [
+      { label: 'Live dashboard', href: 'https://queueforge-gv9b.onrender.com/' },
+      { label: 'Source code', href: 'https://github.com/vedanth2174/queueforge' },
+    ],
   },
   {
-    slug: 'studio-index', title: 'Studio Index', category: 'Editorial website', theme: 'studio',
-    headline: 'A closer look at good work.',
-    description: 'An editorial portfolio concept for browsing creative work by discipline.',
-    detail: 'The layout pairs bold headlines with a restrained palette, giving each project room to establish its own visual identity.',
-    skills: ['Next.js', 'Responsive design', 'Accessibility'],
+    slug: 'nirvacheforge',
+    title: 'NirvacheForge',
+    category: 'Startup storefront',
+    theme: 'nirvacheforge',
+    headline: 'Gaming art for your space.',
+    description: 'An e-commerce website I built for a startup selling gaming posters, wall setup packs, apparel, and accessories.',
+    detail: 'The storefront lets shoppers browse products, build a custom wall setup, order photo prints, and track their orders.',
+    skills: [],
+    links: [{ label: 'Visit storefront', href: 'https://www.nirvacheforge.in/' }],
+  },
+  {
+    slug: 'reviveiq',
+    title: 'ReviveIQ',
+    category: 'Razorpay Buildathon',
+    theme: 'reviveiq',
+    headline: 'Retry payments after recovery.',
+    description: 'A buildathon prototype that identifies systemic payment failures and offers a retry after the issue clears.',
+    detail: 'The workflow combines LLM-assisted diagnosis with rule-based recovery checks, generates Razorpay retry links, and logs decisions. It was evaluated with synthetic events and WhatsApp test-mode delivery.',
+    skills: ['JavaScript', 'Node.js', 'LLM integration', 'Razorpay API'],
+    links: [{ label: 'Source code', href: 'https://github.com/vedanth2174/ReviveIQ' }],
   },
 ];
 
-export const skills = ['Next.js', 'React', 'TypeScript', 'HTML', 'CSS', 'Responsive design', 'Web accessibility', 'Git'];
+export const skills = [
+  'TypeScript', 'JavaScript', 'React', 'Node.js', 'Express', 'PostgreSQL',
+  'REST APIs', 'Background jobs', 'Automated testing', 'GitHub Actions', 'LLM integration',
+];
