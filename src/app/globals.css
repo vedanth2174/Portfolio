@@ -421,18 +421,26 @@ h1 { margin: 0; font-size: clamp(79px, 17vw, 226px); line-height: .84; text-tran
 .smile-sticker b { z-index: 1; }
 
 @media (max-width: 1040px) {
-  .hero-title-frame { margin-block: 82px 63px; }
-  .sticker-work, .sticker-source { top: auto; bottom: calc(100% + 21px); }
-  .sticker-backend, .sticker-location { top: calc(100% + 21px); bottom: auto; }
-  .sticker-work, .sticker-backend { left: 0; right: auto; }
-  .sticker-source, .sticker-location { right: 0; left: auto; }
-  .sticker-work .sticker-arrow, .sticker-backend .sticker-arrow { left: auto; right: 9px; }
-  .sticker-source .sticker-arrow, .sticker-location .sticker-arrow { right: auto; left: 9px; }
-  .sticker-work .sticker-arrow, .sticker-source .sticker-arrow { top: calc(100% + 1px); bottom: auto; }
-  .sticker-backend .sticker-arrow, .sticker-location .sticker-arrow { bottom: calc(100% + 1px); top: auto; }
+  .hero-title-frame {
+    --sticker-gap: clamp(10px, 2vw, 22px);
+    --sticker-width: clamp(58px, 17vw, 155px);
+    margin-block: 34px 28px;
+    padding-inline: clamp(8px, 2vw, 22px);
+  }
+  .hero-title-frame h1 { font-size: clamp(41px, 12vw, 145px); }
+  .hero-sticker {
+    width: var(--sticker-width);
+    padding-inline: 6px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .sticker-work, .sticker-backend { right: calc(100% + var(--sticker-gap)); }
+  .sticker-source, .sticker-location { left: calc(100% + var(--sticker-gap)); }
+  .sticker-work, .sticker-source { top: -8px; }
+  .sticker-backend, .sticker-location { bottom: -8px; }
+  .sticker-arrow { font-size: clamp(12px, 2vw, 20px); }
 }
 @media (max-width: 500px) {
-  .hero-title-frame { margin-block: 70px 54px; }
-  .hero-sticker { padding-inline: 8px; }
-  .sticker-arrow { font-size: 20px; }
+  .hero-sticker { font-size: 9px; }
+  .sticker-backend, .sticker-location { font-size: 12px; }
 }
