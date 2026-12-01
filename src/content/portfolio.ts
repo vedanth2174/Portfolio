@@ -2,7 +2,7 @@ export const profile = {
   name: 'Vedant Hippalgave',
   role: 'Final-year student',
   intro: 'I build full-stack web applications, from storefronts to the backend systems that support them.',
-  about: 'I’m a final-year student at Vishwakarma Institute of Information Technology. My projects span e-commerce, reliable background job processing, and payment recovery workflows.',
+  about: 'I’m a final-year computer science and engineering student who focuses on backend development and builds across the stack. During my internship at Edgillence Video Solutions, I built APIs for industrial camera events, developed real-time dashboard components, and deployed containerized services on Azure. Outside work, I’ve built web applications and explored applied machine learning through research on detecting AI-generated images.',
   institution: 'Vishwakarma Institute of Information Technology',
   gpa: '8.69',
   email: 'vedanthstudies@gmail.com',
@@ -53,7 +53,9 @@ export const projects = [
   },
 ];
 
-export const skills = [
-  'TypeScript', 'JavaScript', 'React', 'Node.js', 'Express', 'PostgreSQL',
-  'REST APIs', 'Background jobs', 'Automated testing', 'GitHub Actions', 'LLM integration',
+export const skillGroups = [
+  { label: 'Languages', skills: ['TypeScript', 'JavaScript', 'Python', 'C++', 'SQL'] },
+  { label: 'Web & data', skills: ['React', 'Next.js', 'Node.js', 'Express', 'Flask', 'REST APIs', 'PostgreSQL', 'MongoDB'] },
+  { label: 'Testing & infrastructure', skills: ['Vitest', 'Supertest', 'GitHub Actions', 'Docker', 'Microsoft Azure', 'Linux'] },
+  { label: 'Systems & machine learning', skills: ['Background jobs', 'TensorFlow', 'CNNs', 'LLM integration'] },
 ];

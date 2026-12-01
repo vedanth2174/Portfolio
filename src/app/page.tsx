@@ -1,4 +1,4 @@
-import { profile, projects, skills } from '../content/portfolio';
+import { profile, projects, skillGroups } from '../content/portfolio';
 import { EmailContact } from '../components/EmailContact';
 
 export default function Home() {
@@ -77,7 +77,17 @@ export default function Home() {
               <div><dt>GPA</dt><dd>{profile.gpa}</dd></div>
             </dl>
           </div>
-          <div><h3>Skills</h3><ul className="tags">{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></div>
+          <div>
+            <h3>Skills</h3>
+            <dl className="skill-groups">
+              {skillGroups.map((group) => (
+                <div key={group.label}>
+                  <dt>{group.label}</dt>
+                  <dd><ul className="tags">{group.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
       </main>
       <footer className="closing" id="contact">

@@ -121,6 +121,10 @@ details p { margin-top: 8px; }
 .education div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding-block: 8px; border-top: 1px solid var(--line); }
 .education dt { font-weight: 600; }
 .education dd { margin: 0; }
+.skill-groups { display: grid; gap: 14px; margin: 12px 0 0; }
+.skill-groups dt { font-weight: 600; font-size: 14px; }
+.skill-groups dd { margin: 0; }
+.skill-groups .tags { margin-top: 6px; }
 @media (min-width: 1050px) {
   .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); }
   .project-art strong { font-size: clamp(34px, 4vw, 58px); }
