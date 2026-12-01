@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { FaFileAlt, FaGithub, FaHome, FaLinkedin } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
-import { profile, projects, skillGroups } from '../content/portfolio';
+import { certificates, profile, projects, skillGroups } from '../content/portfolio';
 import { EmailContact } from '../components/EmailContact';
 import { InversionLens } from '../components/InversionLens';
 import { ProjectStack } from '../components/ProjectStack';
@@ -39,6 +39,7 @@ export default function Home() {
             <a className="nav-icon nav-home" href="#top" aria-label="Home" title="Home"><FaHome aria-hidden="true" /></a>
             <a href="#work">Work</a>
             <a href="#about">About</a>
+            <a href="#certificates">Certificates</a>
           </div>
           <div className="nav-end">
             <ProfileLinks />
@@ -130,6 +131,19 @@ export default function Home() {
             </dl>
           </div>
         </section>
+        <section className="section wrap" id="certificates" aria-labelledby="certificates-title">
+          <h2 id="certificates-title">Certificates</h2>
+          <ul className="certificate-grid">
+            {certificates.map((certificate) => (
+              <li className="certificate" key={certificate.href}>
+                <p className="mono">{certificate.issuer}</p>
+                <h3>{certificate.title}</h3>
+                <time dateTime={certificate.date}>{certificate.dateLabel}</time>
+                <a href={certificate.href} aria-label={`View certificate: ${certificate.title}`}>View certificate <span aria-hidden="true">↗</span></a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
       <footer className="closing" id="contact">
         <div className="wrap">
@@ -159,6 +173,7 @@ export default function Home() {
                 <nav aria-label="Footer navigation">
                   <a href="#about">About</a>
                   <a href="#work">Work</a>
+                  <a href="#certificates">Certificates</a>
                   <a href="#contact">Contact</a>
                 </nav>
                 <ProfileLinks />

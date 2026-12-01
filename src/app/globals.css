@@ -64,7 +64,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nav-linkedin { background: var(--mint); }
 .nav-leetcode { background: var(--pink); }
 .nav-resume { background: var(--periwinkle); }
-@media (max-width: 580px) {
+@media (max-width: 650px) {
   .site-nav { flex-wrap: wrap; gap: 6px; padding-block: 6px 10px; }
   .nav-sections, .nav-end { width: 100%; justify-content: space-between; }
   .nav-icon { width: 38px; height: 38px; }
@@ -260,6 +260,28 @@ details p { margin-top: 4px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
 .tags li { padding: 3px 8px; border: 1px solid currentColor; border-radius: 3px; font-size: 13px; }
 .skill-sheet .tags li { border-color: #8cc8b0; background: #dcf7ea; }
+.certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr));
+  gap: 18px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.certificate {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 12px;
+  padding: clamp(16px, 2.8vw, 30px);
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--mint);
+}
+.certificate:nth-child(2) { box-shadow: 4px 4px 0 var(--yellow); }
+.certificate:nth-child(3) { box-shadow: 4px 4px 0 var(--pink); }
+.certificate h3 { font-size: clamp(23px, 2.6vw, 34px); }
+.certificate time { color: var(--muted); }
+.certificate a { width: fit-content; min-height: 44px; align-content: center; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
 .closing { position: relative; padding-top: clamp(60px, 8vw, 110px); }
 .contact-card { position: relative; max-width: 850px; margin-inline: auto; padding: clamp(24px, 6vw, 76px); border: 2px solid var(--ink); background: var(--yellow); box-shadow: 7px 7px 0 var(--ink); }

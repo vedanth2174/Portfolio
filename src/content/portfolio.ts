@@ -56,6 +56,30 @@ export const projects = [
   },
 ];
 
+export const certificates = [
+  {
+    title: 'IBM Full Stack Software Developer',
+    issuer: 'IBM · Coursera',
+    date: '2026-04-15',
+    dateLabel: 'April 15, 2026',
+    href: 'https://www.coursera.org/account/accomplishments/professional-cert/BQX3OGVQMU7U',
+  },
+  {
+    title: 'CCNA: Switching, Routing, and Wireless Essentials',
+    issuer: 'EdCreate Foundation · Cisco Networking Academy',
+    date: '2025-07-18',
+    dateLabel: 'July 18, 2025',
+    href: 'https://drive.google.com/file/d/1ZK4ij6CAjlIEJYLE_iN0v85RKqHPQTbR/view?usp=sharing',
+  },
+  {
+    title: 'Leadership +',
+    issuer: 'Udemy',
+    date: '2025-04-21',
+    dateLabel: 'April 21, 2025',
+    href: 'https://drive.google.com/file/d/1aR8vUrf4es71PQj-toRStgeId0QNvO7I/view?usp=sharing',
+  },
+];
+
 export const skillGroups = [
   { label: 'Languages', skills: ['TypeScript', 'JavaScript', 'Python', 'C++', 'SQL'] },
   { label: 'Web & data', skills: ['React', 'Next.js', 'Node.js', 'Express', 'Flask', 'REST APIs', 'PostgreSQL', 'MongoDB'] },
