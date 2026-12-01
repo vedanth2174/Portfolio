@@ -72,11 +72,25 @@ export const certificates = [
     href: 'https://drive.google.com/file/d/1ZK4ij6CAjlIEJYLE_iN0v85RKqHPQTbR/view?usp=sharing',
   },
   {
+    title: 'CCNAv7: Introduction to Networks',
+    issuer: 'Cisco Networking Academy',
+    date: '2025-02-26',
+    dateLabel: 'February 26, 2025',
+    href: 'https://drive.google.com/file/d/1tNjv1VongqKvxmFlOMWh18toZSdNqHYu/view?usp=sharing',
+  },
+  {
     title: 'Leadership +',
     issuer: 'Udemy',
     date: '2025-04-21',
     dateLabel: 'April 21, 2025',
     href: 'https://drive.google.com/file/d/1aR8vUrf4es71PQj-toRStgeId0QNvO7I/view?usp=sharing',
+  },
+  {
+    title: 'C++ for Beginners',
+    issuer: 'Infosys Springboard',
+    date: '2023-11-21',
+    dateLabel: 'November 21, 2023',
+    href: 'https://drive.google.com/file/d/1n7kVbNZXD_xy0EhhcEOWlystmWfjoHcj/view?usp=sharing',
   },
 ];
 
