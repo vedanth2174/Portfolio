@@ -56,7 +56,7 @@ export default function Home() {
                 <a className="hero-sticker sticker-source mono" href={profile.links[0].href}>Find me on GitHub <span className="sticker-arrow" aria-hidden="true">↙</span></a>
                 <span className="hero-sticker sticker-backend">Software Developer <span className="sticker-arrow" aria-hidden="true">↗</span></span>
                 <h1 id="intro"><span className="name-line">{firstName}</span></h1>
-                <span className="hero-sticker sticker-location">Pune <span className="sticker-arrow" aria-hidden="true">↖</span></span>
+                <span className="hero-sticker sticker-location">VIIT, Pune <span className="sticker-arrow" aria-hidden="true">↖</span></span>
               </div>
               <p className="hero-role mono">{profile.role} · Computer science &amp; engineering</p>
             </InversionLens>
@@ -68,7 +68,7 @@ export default function Home() {
                     alt={side === 'left' ? 'Vedant Hippalgave' : ''}
                     width={1080}
                     height={1080}
-                    sizes="(max-width: 600px) 48px, (max-width: 1040px) 76px, 82px"
+                    unoptimized
                   />
                 </div>
               ))}
