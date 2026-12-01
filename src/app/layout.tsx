@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jersey-10/latin-400.css';
 import '@fontsource/kalam/latin-400.css';

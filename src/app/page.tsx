@@ -1,6 +1,6 @@
 import { profile, projects, skillGroups } from '../content/portfolio';
 import { EmailContact } from '../components/EmailContact';
-import { HeroLens } from '../components/HeroLens';
+import { InversionLens } from '../components/InversionLens';
 import { ProjectStack } from '../components/ProjectStack';
 import { ContactForm } from '../components/ContactForm';
 
@@ -21,15 +21,17 @@ export default function Home() {
       <main id="main">
         <section className="hero wrap" aria-labelledby="intro">
           <div className="hero-copy">
-            <HeroLens>
+            <InversionLens>
               <p className="hero-greeting">Hi, I’m</p>
               <div className="hero-title-frame">
-                <span className="hero-sticker sticker-backend mono" aria-hidden="true">Backend focused</span>
+                <a className="hero-sticker sticker-work mono" href="#work">Built projects ↘</a>
+                <a className="hero-sticker sticker-source mono" href={profile.links[0].href}>Find me on GitHub ↗</a>
+                <span className="hero-sticker sticker-backend">Backend first</span>
                 <h1 id="intro"><span className="name-line">{firstName}</span></h1>
-                <span className="hero-sticker sticker-fullstack mono" aria-hidden="true">Full-stack dev</span>
+                <span className="hero-sticker sticker-fullstack">Full-stack dev</span>
               </div>
               <p className="hero-role mono">{profile.role} · Computer science &amp; engineering</p>
-            </HeroLens>
+            </InversionLens>
             <p className="intro">{profile.intro}</p>
             <div className="actions">
               <a className="button dark" href="#work">View my work <span aria-hidden="true">↘</span></a>
@@ -91,7 +93,9 @@ export default function Home() {
       <footer className="closing" id="contact">
         <div className="wrap">
           <div className="contact-intro">
-            <div className="smile-sticker" aria-hidden="true"><i /><i /><b /></div>
+            <InversionLens className="contact-lens">
+              <div className="smile-sticker" aria-hidden="true"><i /><i /><b /><span /></div>
+            </InversionLens>
             <h2>Let’s talk.</h2>
             <p>Have a project in mind or a question about my work? Send me a note.</p>
           </div>

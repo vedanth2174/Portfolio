@@ -2,7 +2,7 @@
 
 import type { PointerEvent, ReactNode } from 'react';
 
-export function HeroLens({ children }: { children: ReactNode }) {
+export function InversionLens({ children, className = '' }: { children: ReactNode; className?: string }) {
   function moveLens(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType === 'touch') return;
 
@@ -15,12 +15,12 @@ export function HeroLens({ children }: { children: ReactNode }) {
 
   return (
     <div
-      className="hero-lens"
+      className={`inversion-lens ${className}`}
       onPointerMove={moveLens}
       onPointerLeave={(event) => delete event.currentTarget.dataset.lensActive}
     >
       {children}
-      <span className="hero-lens-window" aria-hidden="true" />
+      <span className="inversion-window" aria-hidden="true" />
     </div>
   );
 }
